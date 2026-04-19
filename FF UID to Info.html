@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF PLAYER INFO x SHADMAN 69</title>
+    <style>
+        /* Google Fonts Import */
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+
+        /* CSS Variables for easy theme management */
+        :root {
+            --primary-color: #ff8c00; /* Free Fire Orange */
+            --background-color: #1a1a2e;
+            --card-background: #16213e;
+            --text-color: #e0e0e0;
+            --heading-color: #ffffff;
+            --input-bg: #0f3460;
+            --shadow-color: rgba(255, 140, 0, 0.2);
+            --error-color: #e94560;
+        }
+
+        /* Basic Reset and Body Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Align to top to see content scroll */
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        /* Header Styling */
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: var(--heading-color);
+            font-weight: 700;
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .header p {
+            font-size: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* Search Box Styling */
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        #uid-input {
+            flex-grow: 1;
+            padding: 15px;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            background-color: var(--input-bg);
+            color: var(--heading-color);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        #uid-input::placeholder {
+            color: #a0a0a0;
+        }
+
+        #uid-input:focus {
+            box-shadow: 0 0 15px var(--shadow-color);
+        }
+
+        #search-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--primary-color);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px var(--shadow-color);
+        }
+        #search-btn:disabled {
+            background-color: #555;
+            cursor: not-allowed;
+        }
+
+        /* Loader Animation */
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+            display: none; /* Hidden by default */
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Result Card Styling & Animation */
+        .profile-card {
+            background-color: var(--card-background);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--primary-color);
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--primary-color);
+            padding-bottom: 20px;
+        }
+
+        .profile-header h2 {
+            font-size: 2rem;
+            color: var(--heading-color);
+            margin-bottom: 5px;
+        }
+
+        .profile-header p {
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+
+        .profile-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .detail-item {
+            background-color: var(--input-bg);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .detail-item strong {
+            display: block;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .detail-item span {
+            font-size: 1.1rem;
+            color: var(--heading-color);
+        }
+        
+        /* Error Message Styling */
+        #error-message {
+            color: var(--error-color);
+            background-color: rgba(233, 69, 96, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--error-color);
+            margin-top: 20px;
+            display: none; /* Hidden by default */
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            .search-box {
+                flex-direction: column;
+            }
+            .profile-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Free Fire Player Info</h1>
+            <p>আপনার প্লেয়ার আইডি দিয়ে তথ্য খুঁজুন।100% TRUSTED SERVICE</p>
+        </div>
+
+        <div class="search-box">
+            <input type="number" id="uid-input" placeholder="এখানে প্লেয়ার UID দিন...">
+            <button id="search-btn">অনুসন্ধান</button>
+        </div>
+
+        <!-- Loader -->
+        <div class="loader" id="loader"></div>
+
+        <!-- Error Message Container -->
+        <div id="error-message"></div>
+
+        <!-- Player Profile Card -->
+        <div class="profile-card" id="profile-card">
+            <div class="profile-header">
+                <h2 id="nickname">Player Name</h2>
+                <p>UID: <span id="uid">00000000</span></p>
+            </div>
+            <div class="profile-details">
+                <div class="detail-item">
+                    <strong>লেভেল (Level)</strong>
+                    <span id="level">N/A</span>
+                </div>
+                <div class="detail-item">
+                    <strong>লাইকস (Likes)</strong>
+                    <span id="likes">N/A</span>
+                </div>
+                 <div class="detail-item">
+                    <strong>গিল্ড (Guild)</strong>
+                    <span id="guild-name">N/A</span>
+                </div>
+                <div class="detail-item">
+                    <strong>গিল্ড আইডি (Guild ID)</strong>
+                    <span id="guild-id">N/A</span>
+                </div>
+                <div class="detail-item">
+                    <strong>বায়ো (Signature)</strong>
+                    <span id="signature">N/A</span>
+                </div>
+                <div class="detail-item">
+                    <strong>শেষ লগইন (Last Login)</strong>
+                    <span id="last-login">N/A</span>
+                </div>
+                <div class="detail-item">
+                    <strong>অ্যাকাউন্ট খোলার তারিখ</strong>
+                    <span id="creation-date">N/A</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const uidInput = document.getElementById('uid-input');
+        const searchBtn = document.getElementById('search-btn');
+        const loader = document.getElementById('loader');
+        const profileCard = document.getElementById('profile-card');
+        const errorMessage = document.getElementById('error-message');
+
+        // Add event listener to the button
+        searchBtn.addEventListener('click', fetchPlayerInfo);
+        
+        // Allow pressing Enter to search
+        uidInput.addEventListener('keyup', (event) => {
+            if (event.key === 'Enter') {
+                fetchPlayerInfo();
+            }
+        });
+
+
+        async function fetchPlayerInfo() {
+            const uid = uidInput.value.trim();
+
+            if (!uid) {
+                showError('অনুগ্রহ করে একটি UID দিন।');
+                return;
+            }
+
+            // Reset UI
+            profileCard.style.display = 'none';
+            errorMessage.style.display = 'none';
+            loader.style.display = 'block';
+            searchBtn.disabled = true;
+
+            const apiUrl = `https://r-gengpt-api.vercel.app/api/freefire/info?uid=${uid}`;
+
+            try {
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+
+                if (data.status === false || !data.player_info) {
+                    throw new Error(data.message || 'প্লেয়ার খুঁজে পাওয়া যায়নি। UID সঠিক কিনা তা পরীক্ষা করুন।');
+                }
+
+                displayPlayerInfo(data.player_info);
+
+            } catch (error) {
+                showError(error.message);
+            } finally {
+                // Hide loader and enable button
+                loader.style.display = 'none';
+                searchBtn.disabled = false;
+            }
+        }
+
+        function displayPlayerInfo(info) {
+            document.getElementById('nickname').textContent = info.nickname || 'N/A';
+            document.getElementById('uid').textContent = info.uid || 'N/A';
+            document.getElementById('level').textContent = info.level || 'N/A';
+            document.getElementById('likes').textContent = info.likes || 'N/A';
+            document.getElementById('guild-name').textContent = info.guildName || 'N/A';
+            document.getElementById('guild-id').textContent = info.guildId || 'N/A';
+            document.getElementById('signature').textContent = info.signature || 'N/A';
+            document.getElementById('last-login').textContent = info.lastLogin || 'N/A';
+            document.getElementById('creation-date').textContent = info.creationDate || 'N/A';
+
+            // Show the profile card with animation
+            profileCard.style.display = 'block';
+        }
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
